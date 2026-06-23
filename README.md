@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PageForge AI
 
-## Getting Started
+AI-powered landing page generator that transforms your ideas into stunning, production-ready websites in seconds. No coding required.
 
-First, run the development server:
+## Features
+
+- **AI-Powered Generation** - Describe your landing page and watch it come to life
+- **6+ Professional Templates** - SaaS, Restaurant, Fitness, Portfolio, E-commerce, and Consultant
+- **Live Preview** - See your page in real-time as it's being generated
+- **Multiple Export Formats** - Download as HTML, React, or Next.js
+- **Smart Customization** - AI automatically adjusts colors, fonts, and content based on your industry
+- **Responsive Design** - All generated pages are mobile-responsive out of the box
+
+## Quick Start
 
 ```bash
+# Clone the repository
+git clone https://github.com/sotius1/pageforge-ai.git
+cd pageforge-ai
+
+# Install dependencies
+npm install
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## How It Works
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Describe** your landing page in natural language
+2. **Generate** - AI selects the best template and personalizes it
+3. **Customize** - Edit the live preview or export the code
+4. **Deploy** - Download and deploy anywhere
 
-## Learn More
+## Technology Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Next.js 16** - React framework for production
+- **Tailwind CSS v4** - Utility-first CSS framework
+- **TypeScript** - Type-safe development
+- **Vercel** - Hosting and deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+├── app/
+│   ├── api/
+│   │   └── generate/     # AI generation API
+│   ├── editor/[id]/      # Visual editor
+│   ├── preview/[id]/     # Page preview
+│   ├── pricing/          # Pricing page
+│   ├── generate/         # Main generator UI
+│   ├── page.tsx          # Landing page
+│   └── layout.tsx        # Root layout
+├── lib/
+│   ├── generator.ts      # Page generation engine
+│   └── templates.ts      # Template definitions
+└── components/           # Reusable components
+```
 
-## Deploy on Vercel
+## Available Templates
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Template | Best For | Sections |
+|----------|----------|----------|
+| SaaS Startup | Software, apps, platforms | Hero, Features, Stats, Pricing, CTA |
+| Restaurant | Food, cafes, dining | Hero, About, Features, Gallery, Contact |
+| Fitness Studio | Gyms, health, sports | Hero, Features, Stats, Pricing, CTA |
+| Creative Portfolio | Designers, artists, agencies | Hero, About, Gallery, Testimonials, CTA |
+| E-Commerce | Shops, stores, retail | Hero, Features, Gallery, Testimonials, CTA |
+| Consultant | Business, finance, coaching | Hero, About, Features, Stats, Contact |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Monetization
+
+### Free Tier
+- 3 pages per month
+- Basic templates
+- HTML export
+- PageForge branding
+
+### Pro Tier ($19/month)
+- Unlimited pages
+- All templates
+- All export formats (HTML, React, Next.js)
+- Remove branding
+- Custom colors & fonts
+- Priority support
+
+### Business Tier ($49/month)
+- Everything in Pro
+- Team collaboration (5 seats)
+- Custom templates
+- API access
+- White-label option
+- Dedicated support
+
+## Roadmap
+
+- [ ] Real AI integration (OpenAI/Claude API)
+- [ ] Visual drag-and-drop editor
+- [ ] Custom component library
+- [ ] Team collaboration features
+- [ ] White-label solution
+- [ ] Mobile app builder
+- [ ] WordPress plugin
+- [ ] Figma plugin
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+MIT License - feel free to use this project for learning or as a starting point for your own projects.
+
+## Live Demo
+
+Visit [PageForge AI](https://pageforge-ai-two.vercel.app) to try it out!
+
+---
+
+Built with ❤️ using Next.js and Tailwind CSS

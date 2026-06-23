@@ -205,33 +205,156 @@ export const templates: PageTemplate[] = [
     }
   },
   {
-    id: 'consultant',
-    name: 'Consultant',
-    category: ['consulting', 'business', 'finance', 'coach', 'advisor', 'professional'],
-    description: 'Professional consultant page with services and credentials',
-    preview: '💼',
+    id: 'nonprofit',
+    name: 'Nonprofit',
+    category: ['nonprofit', 'charity', 'ngo', 'cause', 'donation', 'fundraising'],
+    description: 'Impact-driven nonprofit page with mission and donation call',
+    preview: '❤️',
     sections: [
-      { id: 'hero', type: 'hero', title: 'Strategic Business Solutions', subtitle: 'Expert consulting to help your business grow. 15+ years of industry experience.', buttonText: 'Book Consultation', buttonLink: '#contact' },
-      { id: 'about', type: 'about', title: 'About Me', subtitle: 'Turning challenges into opportunities', content: 'I help businesses navigate complex challenges and unlock their full potential. With a track record of driving $100M+ in revenue growth for Fortune 500 companies, I bring strategic insight to every engagement.' },
-      { id: 'features', type: 'features', title: 'Services', items: [
-        { title: 'Strategy', description: 'Data-driven business strategy', icon: '📊' },
-        { title: 'Operations', description: 'Process optimization', icon: '⚙️' },
-        { title: 'Growth', description: 'Revenue acceleration', icon: '📈' }
+      { id: 'hero', type: 'hero', title: 'Making a Difference Together', subtitle: 'Join us in creating lasting change. Every contribution counts towards a better world.', buttonText: 'Donate Now', buttonLink: '#donate' },
+      { id: 'about', type: 'about', title: 'Our Mission', subtitle: 'Driven by compassion, guided by impact', content: "We are a global community of changemakers dedicated to solving the world's most pressing challenges. Since our founding, we have impacted over 1 million lives across 40 countries through education, healthcare, and sustainable development programs." },
+      { id: 'features', type: 'features', title: 'Our Programs', items: [
+        { title: 'Education', description: 'Building schools and training teachers', icon: '📚' },
+        { title: 'Healthcare', description: 'Providing medical care to communities', icon: '🏥' },
+        { title: 'Environment', description: 'Protecting ecosystems and wildlife', icon: '🌍' }
       ]},
-      { id: 'stats', type: 'stats', title: 'Results That Speak', items: [
-        { title: '200+', description: 'Clients Served' },
-        { title: '$100M+', description: 'Revenue Generated' },
-        { title: '15+', description: 'Years Experience' }
+      { id: 'stats', type: 'stats', title: 'Our Impact', items: [
+        { title: '1M+', description: 'Lives Impacted' },
+        { title: '40', description: 'Countries' },
+        { title: '$50M+', description: 'Funds Raised' }
       ]},
-      { id: 'contact', type: 'contact', title: 'Get Started', subtitle: 'Schedule your free 30-minute strategy call', buttonText: 'Schedule Call', buttonLink: 'mailto:consult@example.com' }
+      { id: 'cta', type: 'cta', title: 'Join the Movement', subtitle: 'Your generosity creates ripples of change', buttonText: 'Make a Donation', buttonLink: '#' }
     ],
     styles: {
-      primaryColor: '#1e293b',
-      secondaryColor: '#475569',
-      accentColor: '#3b82f6',
+      primaryColor: '#dc2626',
+      secondaryColor: '#ef4444',
+      accentColor: '#fbbf24',
       font: 'Inter',
-      borderRadius: '4px',
+      borderRadius: '12px',
       layout: 'centered'
+    }
+  },
+  {
+    id: 'event',
+    name: 'Event',
+    category: ['event', 'conference', 'meetup', 'festival', 'wedding', 'party', 'summit'],
+    description: 'Dynamic event page with schedule and registration',
+    preview: '🎉',
+    sections: [
+      { id: 'hero', type: 'hero', title: 'Tech Summit 2026', subtitle: 'The premier gathering of innovators, builders, and visionaries. Three days of inspiration.', buttonText: 'Register Now', buttonLink: '#register' },
+      { id: 'features', type: 'features', title: 'What to Expect', items: [
+        { title: 'Keynote Speakers', description: 'Industry leaders sharing insights', icon: '🎤' },
+        { title: 'Workshops', description: 'Hands-on learning sessions', icon: '🛠️' },
+        { title: 'Networking', description: 'Connect with 500+ professionals', icon: '🤝' }
+      ]},
+      { id: 'stats', type: 'stats', title: 'Event Highlights', items: [
+        { title: '50+', description: 'Speakers' },
+        { title: '500+', description: 'Attendees' },
+        { title: '30+', description: 'Workshops' }
+      ]},
+      { id: 'cta', type: 'cta', title: 'Secure Your Spot', subtitle: "Early bird pricing ends soon. Don't miss out.", buttonText: 'Get Tickets', buttonLink: '#' }
+    ],
+    styles: {
+      primaryColor: '#7c3aed',
+      secondaryColor: '#a855f7',
+      accentColor: '#fbbf24',
+      font: 'Inter',
+      borderRadius: '16px',
+      layout: 'grid'
+    }
+  },
+  {
+    id: 'real-estate',
+    name: 'Real Estate',
+    category: ['real estate', 'property', 'housing', 'apartment', 'rent', 'home', 'mortgage'],
+    description: 'Premium real estate listing with property showcase',
+    preview: '🏠',
+    sections: [
+      { id: 'hero', type: 'hero', title: 'Find Your Dream Home', subtitle: 'Luxury properties in the most desirable neighborhoods. Your perfect home awaits.', buttonText: 'Schedule Viewing', buttonLink: '#contact' },
+      { id: 'features', type: 'features', title: 'Why Choose Us', items: [
+        { title: 'Curated Listings', description: 'Hand-picked premium properties', icon: '🏡' },
+        { title: 'Expert Agents', description: 'Dedicated real estate professionals', icon: '👔' },
+        { title: 'Seamless Process', description: 'From search to closing, we handle everything', icon: '✅' }
+      ]},
+      { id: 'gallery', type: 'gallery', title: 'Featured Properties', items: [
+        { title: 'Modern Villa', description: '4 bed, 3 bath, 2,500 sqft' },
+        { title: 'City Penthouse', description: '3 bed, 2 bath, 1,800 sqft' },
+        { title: 'Suburban Home', description: '5 bed, 4 bath, 3,200 sqft' },
+        { title: 'Beachfront Condo', description: '2 bed, 2 bath, 1,400 sqft' }
+      ]},
+      { id: 'contact', type: 'contact', title: 'Start Your Journey', subtitle: 'Let us help you find the property of your dreams', buttonText: 'Contact an Agent', buttonLink: 'tel:+1234567890' }
+    ],
+    styles: {
+      primaryColor: '#0369a1',
+      secondaryColor: '#0ea5e9',
+      accentColor: '#f59e0b',
+      font: 'Inter',
+      borderRadius: '8px',
+      layout: 'split'
+    }
+  },
+  {
+    id: 'education',
+    name: 'Education',
+    category: ['education', 'school', 'course', 'learning', 'university', 'academy', 'training', 'bootcamp'],
+    description: 'Modern education platform with courses and enrollment',
+    preview: '🎓',
+    sections: [
+      { id: 'hero', type: 'hero', title: 'Learn Without Limits', subtitle: 'World-class courses taught by industry experts. Start learning today, transform your career tomorrow.', buttonText: 'Explore Courses', buttonLink: '#courses' },
+      { id: 'features', type: 'features', title: 'Why Learn With Us', items: [
+        { title: 'Expert Instructors', description: 'Learn from industry professionals', icon: '👨‍🏫' },
+        { title: 'Flexible Schedule', description: 'Learn at your own pace', icon: '⏰' },
+        { title: 'Certificates', description: 'Earn recognized credentials', icon: '📜' }
+      ]},
+      { id: 'stats', type: 'stats', title: 'Our Community', items: [
+        { title: '50K+', description: 'Students' },
+        { title: '200+', description: 'Courses' },
+        { title: '95%', description: 'Satisfaction Rate' }
+      ]},
+      { id: 'pricing', type: 'pricing', title: 'Choose Your Plan', subtitle: 'Invest in your future', items: [
+        { title: 'Basic', description: '$9.99/month', icon: '📚' },
+        { title: 'Premium', description: '$19.99/month', icon: '⭐' },
+        { title: 'Enterprise', description: 'Custom', icon: '🏢' }
+      ]},
+      { id: 'cta', type: 'cta', title: 'Start Learning Today', subtitle: 'Join 50,000+ students already learning with us', buttonText: 'Get Started Free', buttonLink: '#' }
+    ],
+    styles: {
+      primaryColor: '#059669',
+      secondaryColor: '#10b981',
+      accentColor: '#f59e0b',
+      font: 'Inter',
+      borderRadius: '12px',
+      layout: 'centered'
+    }
+  },
+  {
+    id: 'medical',
+    name: 'Medical',
+    category: ['medical', 'health', 'clinic', 'doctor', 'hospital', 'dental', 'wellness', 'therapy'],
+    description: 'Professional medical clinic page with services and booking',
+    preview: '🏥',
+    sections: [
+      { id: 'hero', type: 'hero', title: 'Your Health, Our Priority', subtitle: 'Compassionate care powered by advanced medical technology. Book your appointment today.', buttonText: 'Book Appointment', buttonLink: '#booking' },
+      { id: 'about', type: 'about', title: 'About Our Clinic', subtitle: 'Dedicated to your wellbeing since 2005', content: 'Our team of board-certified physicians and specialists provides comprehensive healthcare services. We combine cutting-edge technology with personalized care to ensure the best outcomes for every patient.' },
+      { id: 'features', type: 'features', title: 'Our Services', items: [
+        { title: 'General Practice', description: 'Preventive and routine care', icon: '🩺' },
+        { title: 'Specialist Care', description: 'Expert consultations across specialties', icon: '🔬' },
+        { title: 'Telehealth', description: 'Virtual visits from anywhere', icon: '💻' }
+      ]},
+      { id: 'stats', type: 'stats', title: 'Trusted by Patients', items: [
+        { title: '25K+', description: 'Happy Patients' },
+        { title: '15+', description: 'Years Experience' },
+        { title: '98%', description: 'Satisfaction Rate' }
+      ]},
+      { id: 'contact', type: 'contact', title: 'Get In Touch', subtitle: "We're here to help. Schedule your visit today.", buttonText: 'Contact Us', buttonLink: 'tel:+1234567890' }
+    ],
+    styles: {
+      primaryColor: '#0891b2',
+      secondaryColor: '#06b6d4',
+      accentColor: '#14b8a6',
+      font: 'Inter',
+      borderRadius: '16px',
+      layout: 'split'
     }
   }
 ];
