@@ -522,3 +522,5 @@ export function getGeneratedPage(id: string): GeneratedPage | undefined {
 export function getAllGeneratedPages(): GeneratedPage[] {
   return Array.from(generatedPages.values());
 }
+
+export { matchTemplateToPrompt } from './templates';
