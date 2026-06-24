@@ -11,4 +11,6 @@
 # LFX Crowdfunding: {lfx_crowdfunding_project_name}
 # Custom: {custom_url}
 
-custom: []
+custom:
+  - "https://pageforge-ai-two.vercel.app/donate"
+  - "bitcoin:1EeHTa5aDsY5HrGHV6BwzavVUaWUwbNUjA"

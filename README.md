@@ -140,6 +140,14 @@ Open [http://localhost:3000](http://localhost:3000) with your browser.
 - [ ] WordPress plugin
 - [ ] Figma plugin
 
+## 💰 Support This Project
+
+If you find PageForge AI useful, consider supporting its development:
+
+- **Bitcoin**: `1EeHTa5aDsY5HrGHV6BwzavVUaWUwbNUjA`
+- **GitHub Sponsors**: Coming soon
+- **Stripe**: Available on the pricing page
+
 ## 🤝 Contributing
 
 Contributions are welcome! Please feel free to submit a Pull Request.

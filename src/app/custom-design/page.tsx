@@ -16,11 +16,14 @@ export default function CustomDesignPage() {
             <span className="text-xl font-bold gradient-text">PageForge AI</span>
           </Link>
           <div className="flex items-center gap-4">
-            <Link href="/pricing" className="text-sm text-slate-400 hover:text-white transition-colors">
-              Pricing
+            <Link href="/playbook" className="text-sm text-slate-400 hover:text-white transition-colors">
+              Playbook
             </Link>
-            <Link href="/generate" className="btn-primary px-4 py-2 rounded-lg text-sm font-medium text-white">
-              Generate Free
+            <Link href="/generate" className="text-sm text-slate-400 hover:text-white transition-colors">
+              Try Free
+            </Link>
+            <Link href="/pricing" className="btn-primary px-4 py-2 rounded-lg text-sm font-medium text-white">
+              Pricing
             </Link>
           </div>
         </div>
