@@ -85,6 +85,7 @@ export default function BlogPage() {
           PageForge
         </Link>
         <div className="flex items-center gap-6">
+          <Link href="/playbook" className="text-sm text-slate-400 hover:text-white transition-colors">Playbook</Link>
           <Link href="/" className="text-sm text-slate-400 hover:text-white transition-colors">Home</Link>
           <Link href="/pricing" className="text-sm text-slate-400 hover:text-white transition-colors">Pricing</Link>
         </div>

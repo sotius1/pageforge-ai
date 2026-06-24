@@ -71,6 +71,9 @@ export default function PricingPage() {
           PageForge
         </Link>
         <div className="flex items-center gap-6">
+          <Link href="/playbook" className="text-sm text-slate-400 hover:text-white transition-colors">
+            Playbook
+          </Link>
           <Link href="/" className="text-sm text-slate-400 hover:text-white transition-colors">
             Back to Home
           </Link>

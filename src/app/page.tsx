@@ -18,6 +18,7 @@ export default function Home() {
           <div className="hidden md:flex items-center gap-8 text-sm text-slate-400">
             <Link href="#features" className="hover:text-white transition-colors">Features</Link>
             <Link href="#how-it-works" className="hover:text-white transition-colors">How it works</Link>
+            <Link href="/analyze" className="hover:text-white transition-colors">Analyze</Link>
             <Link href="/playbook" className="hover:text-white transition-colors">Playbook</Link>
             <Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link>
           </div>

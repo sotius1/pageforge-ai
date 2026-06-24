@@ -5,51 +5,49 @@ const path = require('path');
 // Configuration
 const CONFIG = {
   searchQueries: [
-    'small business "web design" "no website"',
-    '"landing page needed" "small business"',
-    '"need website" "startup" "contact"',
-    '"web developer" "freelance" "email"',
+    'site:yelp.com "web design" "no website"',
+    'site:yellowpages.com "needs website"',
+    '"looking for web designer" "small business"',
+    '"need a landing page" "startup"',
+    '"website needed" "contact" email',
   ],
-  targetEmail: 'hello@pageforge-ai.com', // Change to your email
   maxResultsPerQuery: 5,
   outputFile: path.join(__dirname, '../marketing/leads.json')
 };
 
-async function searchGoogle(browser, query) {
+async function searchDuckDuckGo(browser, query) {
   const page = await browser.newPage();
   await page.setViewport({ width: 1920, height: 1080 });
   
   try {
-    await page.goto(`https://www.google.com/search?q=${encodeURIComponent(query)}`, {
+    await page.goto(`https://duckduckgo.com/?q=${encodeURIComponent(query)}&ia=web`, {
       waitUntil: 'networkidle2',
       timeout: 30000
     });
     
-    // Wait for results
-    await page.waitForSelector('#search', { timeout: 10000 });
-    
-    // Extract search results
+    // Extract external links
     const results = await page.evaluate(() => {
       const items = [];
-      const searchResults = document.querySelectorAll('#search .g');
+      const links = document.querySelectorAll('a');
       
-      searchResults.forEach((result, index) => {
-        if (index >= 5) return; // Limit to 5 per query
+      links.forEach(link => {
+        const href = link.href;
+        const text = link.textContent?.trim() || '';
         
-        const titleEl = result.querySelector('h3');
-        const linkEl = result.querySelector('a');
-        const snippetEl = result.querySelector('.VwiC3b');
-        
-        if (titleEl && linkEl) {
+        if (href && 
+            href.startsWith('http') && 
+            !href.includes('duckduckgo.com') &&
+            !href.includes('youtube.com') &&
+            !href.includes('google.com') &&
+            text.length > 10) {
           items.push({
-            title: titleEl.textContent,
-            url: linkEl.href,
-            snippet: snippetEl ? snippetEl.textContent : ''
+            title: text.substring(0, 100),
+            url: href
           });
         }
       });
       
-      return items;
+      return items.slice(0, 10);
     });
     
     await page.close();
@@ -77,7 +75,6 @@ async function findContactInfo(browser, url) {
       const text = document.body.textContent;
       const matches = text.match(emailRegex) || [];
       
-      // Filter out common false positives
       const filtered = matches.filter(email => {
         const lower = email.toLowerCase();
         return !lower.includes('example.com') &&
@@ -87,10 +84,12 @@ async function findContactInfo(browser, url) {
                !lower.includes('sentry') &&
                !lower.includes('webpack') &&
                !lower.includes('github') &&
-               !lower.includes('noreply');
+               !lower.includes('noreply') &&
+               !lower.includes('.png') &&
+               !lower.includes('.jpg');
       });
       
-      return [...new Set(filtered)]; // Unique emails
+      return [...new Set(filtered)];
     });
     
     // Look for contact forms
@@ -98,24 +97,28 @@ async function findContactInfo(browser, url) {
       const forms = document.querySelectorAll('form');
       for (const form of forms) {
         const text = form.textContent.toLowerCase();
-        if (text.includes('contact') || text.includes('message') || text.includes('email')) {
+        if (text.includes('contact') || text.includes('message') || text.includes('email') || text.includes('name')) {
           return true;
         }
       }
       return false;
     });
     
+    // Get page title
+    const title = await page.title();
+    
     await page.close();
     
     return {
       url,
-      emails: emails.slice(0, 3), // Max 3 emails per site
+      title,
+      emails: emails.slice(0, 3),
       hasContactForm
     };
   } catch (error) {
     console.error(`Error visiting ${url}:`, error.message);
     await page.close();
-    return { url, emails: [], hasContactForm: false };
+    return { url, title: '', emails: [], hasContactForm: false };
   }
 }
 
@@ -131,7 +134,8 @@ async function main() {
       '--disable-dev-shm-usage',
       '--disable-web-security',
       '--allow-running-insecure-content',
-      '--disable-features=IsolateOrigins,site-per-process'
+      '--disable-features=IsolateOrigins,site-per-process',
+      '--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
     ]
   });
   
@@ -139,25 +143,35 @@ async function main() {
   
   for (const query of CONFIG.searchQueries) {
     console.log(`\n📊 Searching: "${query}"`);
-    const searchResults = await searchGoogle(browser, query);
+    const searchResults = await searchDuckDuckGo(browser, query);
     console.log(`   Found ${searchResults.length} results`);
     
     for (const result of searchResults) {
-      console.log(`   🔗 Checking: ${result.title}`);
+      console.log(`   🔗 Checking: ${result.title.substring(0, 50)}...`);
+      
+      // Skip if URL is not a business site
+      if (result.url.includes('twitter.com') || 
+          result.url.includes('facebook.com') ||
+          result.url.includes('linkedin.com') ||
+          result.url.includes('instagram.com')) {
+        console.log(`   ⏭️  Skipping social media`);
+        continue;
+      }
+      
       const contactInfo = await findContactInfo(browser, result.url);
       
       if (contactInfo.emails.length > 0 || contactInfo.hasContactForm) {
-        console.log(`   ✅ Found contact info: ${contactInfo.emails.join(', ') || 'contact form'}`);
+        console.log(`   ✅ Found contact: ${contactInfo.emails.join(', ') || 'contact form'}`);
         allLeads.push({
           ...result,
           ...contactInfo,
           foundAt: new Date().toISOString()
         });
       } else {
-        console.log(`   ❌ No contact info found`);
+        console.log(`   ❌ No contact info`);
       }
       
-      // Small delay to be respectful
+      // Small delay
       await new Promise(resolve => setTimeout(resolve, 2000));
     }
   }
@@ -167,13 +181,16 @@ async function main() {
   // Save leads
   fs.writeFileSync(CONFIG.outputFile, JSON.stringify(allLeads, null, 2));
   console.log(`\n\n💾 Saved ${allLeads.length} leads to ${CONFIG.outputFile}`);
-  console.log('\n📋 Sample leads:');
-  allLeads.slice(0, 3).forEach(lead => {
-    console.log(`   - ${lead.title}`);
-    console.log(`     URL: ${lead.url}`);
-    console.log(`     Emails: ${lead.emails.join(', ') || 'none'}`);
-    console.log(`     Contact form: ${lead.hasContactForm ? 'yes' : 'no'}`);
-  });
+  
+  if (allLeads.length > 0) {
+    console.log('\n📋 Top leads:');
+    allLeads.slice(0, 5).forEach(lead => {
+      console.log(`   - ${lead.title}`);
+      console.log(`     URL: ${lead.url}`);
+      console.log(`     Emails: ${lead.emails.join(', ') || 'none'}`);
+      console.log(`     Contact form: ${lead.hasContactForm ? 'yes' : 'no'}`);
+    });
+  }
 }
 
 main().catch(console.error);
