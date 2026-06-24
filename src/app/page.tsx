@@ -19,6 +19,7 @@ export default function Home() {
             <Link href="#features" className="hover:text-white transition-colors">Features</Link>
             <Link href="#how-it-works" className="hover:text-white transition-colors">How it works</Link>
             <Link href="/analyze" className="hover:text-white transition-colors">Analyze</Link>
+            <Link href="/compare" className="hover:text-white transition-colors">Compare</Link>
             <Link href="/playbook" className="hover:text-white transition-colors">Playbook</Link>
             <Link href="/pricing" className="hover:text-white transition-colors">Pricing</Link>
           </div>
